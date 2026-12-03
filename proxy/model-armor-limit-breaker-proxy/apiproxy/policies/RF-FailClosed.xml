@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RaiseFault continueOnError="false" enabled="true" name="RF-FailClosed">
+    <DisplayName>Fail-Closed on Incomplete or Skipped Inspection (HTTP 503)</DisplayName>
+    <FaultResponse>
+        <Set>
+            <StatusCode>503</StatusCode>
+            <ReasonPhrase>Service Unavailable</ReasonPhrase>
+            <Headers>
+                <Header name="Content-Type">application/json</Header>
+                <Header name="Cache-Control">no-store</Header>
+                <Header name="X-Content-Type-Options">nosniff</Header>
+                <Header name="X-Frame-Options">DENY</Header>
+                <Header name="X-Armor-Verdict">{armor.verdict}</Header>
+                <Header name="X-Armor-Path">{armor.path}</Header>
+                <Header name="X-Armor-Skipped-Count">{armor.skipped_count}</Header>
+            </Headers>
+            <Payload contentType="application/json">{maSanitizeRes.content}</Payload>
+        </Set>
+    </FaultResponse>
+    <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+</RaiseFault>

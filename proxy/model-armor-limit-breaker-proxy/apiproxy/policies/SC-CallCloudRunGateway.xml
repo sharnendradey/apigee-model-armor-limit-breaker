@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ServiceCallout continueOnError="true" enabled="true" name="SC-CallCloudRunGateway">
+    <DisplayName>Call Cloud Run Model Armor Sanitization Gateway</DisplayName>
+    <Request variable="maSanitizeReq" clearPayload="false"/>
+    <Response>maSanitizeRes</Response>
+    <Timeout>25000</Timeout>
+    <HTTPTargetConnection>
+        <Properties>
+            <Property name="success.codes">2xx,403,413,415,422,503</Property>
+        </Properties>
+        <URL>https://CLOUD_RUN_URL_PLACEHOLDER/v1/sanitize</URL>
+        <Authentication>
+            <GoogleIDToken>
+                <Audience>https://CLOUD_RUN_URL_PLACEHOLDER</Audience>
+            </GoogleIDToken>
+        </Authentication>
+    </HTTPTargetConnection>
+</ServiceCallout>

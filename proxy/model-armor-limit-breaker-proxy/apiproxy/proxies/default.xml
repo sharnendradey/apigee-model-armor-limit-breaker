@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ProxyEndpoint name="default">
+    <Description>Binary-safe Apigee ServiceCallout proxy for Model Armor Limit-Breaker (&lt;= 10 MB)</Description>
+    <PreFlow name="PreFlow">
+        <Request>
+            <Step>
+                <Name>VA-VerifyApiKey</Name>
+            </Step>
+            <Step>
+                <Name>SA-SpikeArrest</Name>
+            </Step>
+            <Step>
+                <Name>AM-PrepareSanitizeRequest</Name>
+            </Step>
+            <Step>
+                <Name>SC-CallCloudRunGateway</Name>
+            </Step>
+            <Step>
+                <Name>EV-ExtractVerdict</Name>
+            </Step>
+            <Step>
+                <Name>RF-BlockUnsafe</Name>
+                <Condition>(armor.verdict = "BLOCKED")</Condition>
+            </Step>
+            <Step>
+                <Name>RF-FailClosed</Name>
+                <Condition>(armor.verdict != "ALLOW") and (armor.verdict != "REDACTED") and (armor.verdict != "BLOCKED")</Condition>
+            </Step>
+        </Request>
+        <Response>
+            <Step>
+                <Name>AM-ReturnAllowReport</Name>
+            </Step>
+        </Response>
+    </PreFlow>
+    <Flows/>
+    <PostFlow name="PostFlow">
+        <Request/>
+        <Response/>
+    </PostFlow>
+    <HTTPProxyConnection>
+        <BasePath>/v1/armor-sanitize</BasePath>
+    </HTTPProxyConnection>
+    <RouteRule name="noroute"/>
+</ProxyEndpoint>

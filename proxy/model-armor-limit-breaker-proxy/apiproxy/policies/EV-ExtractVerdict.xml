@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ExtractVariables continueOnError="true" enabled="true" name="EV-ExtractVerdict">
+    <DisplayName>Extract Flat X-Armor Verdict Headers (Zero-JS)</DisplayName>
+    <Source clearPayload="false">maSanitizeRes</Source>
+    <Header name="X-Armor-Verdict">
+        <Pattern ignoreCase="true">{verdict}</Pattern>
+    </Header>
+    <Header name="X-Armor-Path">
+        <Pattern ignoreCase="true">{path}</Pattern>
+    </Header>
+    <Header name="X-Armor-Calls-Made">
+        <Pattern ignoreCase="true">{calls_made}</Pattern>
+    </Header>
+    <Header name="X-Armor-Skipped-Count">
+        <Pattern ignoreCase="true">{skipped_count}</Pattern>
+    </Header>
+    <Header name="X-Armor-Latency-Ms">
+        <Pattern ignoreCase="true">{latency_ms}</Pattern>
+    </Header>
+    <Header name="X-Armor-Findings">
+        <Pattern ignoreCase="true">{findings}</Pattern>
+    </Header>
+    <Header name="X-Armor-Reason">
+        <Pattern ignoreCase="true">{reason}</Pattern>
+    </Header>
+    <VariablePrefix>armor</VariablePrefix>
+</ExtractVariables>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AssignMessage continueOnError="false" enabled="true" name="AM-PrepareSanitizeRequest">
+    <DisplayName>Copy Native Request Payload Without UTF-8 String Corruption</DisplayName>
+    <AssignTo createNew="true" transport="http" type="request">maSanitizeReq</AssignTo>
+    <Copy source="request">
+        <Headers/>
+        <Payload>true</Payload>
+    </Copy>
+    <Set>
+        <Verb>POST</Verb>
+        <Headers>
+            <Header name="X-Correlation-Id">{messageid}</Header>
+            <Header name="X-Apigee-Timeout-Budget-Ms">18000</Header>
+        </Headers>
+    </Set>
+    <Remove>
+        <Headers>
+            <Header name="x-apikey"/>
+            <Header name="Host"/>
+        </Headers>
+    </Remove>
+    <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+</AssignMessage>

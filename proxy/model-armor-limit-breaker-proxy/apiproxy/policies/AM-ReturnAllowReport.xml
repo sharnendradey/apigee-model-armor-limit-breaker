@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AssignMessage continueOnError="false" enabled="true" name="AM-ReturnAllowReport">
+    <DisplayName>Return Sanitization Verdict &amp; Report on ALLOW</DisplayName>
+    <AssignTo createNew="true" transport="http" type="response"/>
+    <Set>
+        <StatusCode>200</StatusCode>
+        <ReasonPhrase>OK</ReasonPhrase>
+        <Headers>
+            <Header name="Content-Type">application/json</Header>
+            <Header name="Cache-Control">no-store</Header>
+            <Header name="X-Content-Type-Options">nosniff</Header>
+            <Header name="X-Frame-Options">DENY</Header>
+            <Header name="X-Armor-Verdict">{armor.verdict}</Header>
+            <Header name="X-Armor-Path">{armor.path}</Header>
+            <Header name="X-Armor-Calls-Made">{armor.calls_made}</Header>
+            <Header name="X-Armor-Skipped-Count">{armor.skipped_count}</Header>
+            <Header name="X-Armor-Latency-Ms">{armor.latency_ms}</Header>
+            <Header name="X-Armor-Findings">{armor.findings}</Header>
+        </Headers>
+        <Payload contentType="application/json">{maSanitizeRes.content}</Payload>
+    </Set>
+    <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+</AssignMessage>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SpikeArrest continueOnError="false" enabled="true" name="SA-SpikeArrest">
+    <DisplayName>Protect Model Armor Quota with SpikeArrest</DisplayName>
+    <Rate>300pm</Rate>
+    <UseEffectiveCount>true</UseEffectiveCount>
+</SpikeArrest>

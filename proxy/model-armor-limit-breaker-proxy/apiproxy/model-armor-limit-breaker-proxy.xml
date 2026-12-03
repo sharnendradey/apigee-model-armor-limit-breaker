@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<APIProxy revision="1" name="model-armor-limit-breaker-proxy">
+    <DisplayName>Model Armor Limit Breaker Proxy (&lt;= 10 MB)</DisplayName>
+    <Description>Apigee X proxy invoking dedicated Cloud Run Model Armor Sanitization Gateway via binary-safe ServiceCallout + GoogleIDToken.</Description>
+    <Policies>
+        <Policy>VA-VerifyApiKey</Policy>
+        <Policy>SA-SpikeArrest</Policy>
+        <Policy>AM-PrepareSanitizeRequest</Policy>
+        <Policy>SC-CallCloudRunGateway</Policy>
+        <Policy>EV-ExtractVerdict</Policy>
+        <Policy>RF-BlockUnsafe</Policy>
+        <Policy>RF-FailClosed</Policy>
+        <Policy>AM-ReturnAllowReport</Policy>
+    </Policies>
+    <ProxyEndpoints>
+        <ProxyEndpoint>default</ProxyEndpoint>
+    </ProxyEndpoints>
+</APIProxy>
